@@ -65,48 +65,27 @@ def test_experimental_exports():
 
 
 # ---------------------------------------------------------------------------
-# the pre-0.6 locations: they work, they warn, and they name the new home
+# the pre-0.6 locations: they warned through 0.6 and are gone in 0.7
 # ---------------------------------------------------------------------------
 
-def _fresh(name):
+@pytest.mark.parametrize("name", ["tinytt.clora", "tinytt.manifold.momentum"])
+def test_the_old_modules_are_removed(name):
     sys.modules.pop(name, None)
-    with pytest.warns(DeprecationWarning, match="experimental"):
-        return importlib.import_module(name)
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module(name)
 
 
-def test_the_old_clora_module_warns_and_re_exports():
-    from tinytt.experimental import clora
-
-    old = _fresh("tinytt.clora")
-    assert old.CLoRAModel is clora.CLoRAModel
-    assert old._factorize_core is clora._factorize_core
-    assert old._merge_factors is clora._merge_factors
-
-
-def test_the_old_momentum_module_warns_and_re_exports():
-    from tinytt.experimental import momentum
-
-    old = _fresh("tinytt.manifold.momentum")
-    assert old.DFIMomentum is momentum.DFIMomentum
-    assert old.DFOMomentum is momentum.DFOMomentum
-
-
-@pytest.mark.parametrize("name", ["DFIMomentum", "DFOMomentum"])
-def test_the_old_manifold_attribute_warns_and_resolves(name):
-    import tinytt.manifold as manifold
-    from tinytt.experimental import momentum
-
-    with pytest.warns(DeprecationWarning, match=f"experimental.{name}"):
-        value = getattr(manifold, name)
-    assert value is getattr(momentum, name)
-
-
-def test_the_old_bug_with_momentum_warns_and_resolves():
-    import tinytt.bug as bug
-    from tinytt.experimental.momentum import bug_with_momentum
-
-    with pytest.warns(DeprecationWarning, match="experimental.momentum"):
-        assert bug.bug_with_momentum is bug_with_momentum
+@pytest.mark.parametrize(
+    "module, name",
+    [
+        ("tinytt.manifold", "DFIMomentum"),
+        ("tinytt.manifold", "DFOMomentum"),
+        ("tinytt.bug", "bug_with_momentum"),
+    ],
+)
+def test_the_old_names_are_removed(module, name):
+    mod = importlib.import_module(module)
+    assert not hasattr(mod, name)
 
 
 @pytest.mark.parametrize("module", ["tinytt.manifold", "tinytt.bug"])
@@ -116,3 +95,17 @@ def test_unknown_attributes_still_raise(module):
         warnings.simplefilter("error")
         with pytest.raises(AttributeError, match="no_such_name"):
             _ = mod.no_such_name
+
+
+def test_version_agrees_with_pyproject_and_changelog():
+    import re
+    from pathlib import Path
+
+    import tinytt
+
+    root = Path(__file__).resolve().parents[1]
+    declared = re.search(r'^version = "([^"]+)"', (root / "pyproject.toml").read_text(), re.M)
+    assert declared and declared.group(1) == tinytt.__version__
+    changelog = (root / "CHANGELOG.md").read_text()
+    first = re.search(r"^## (\S+)", changelog, re.M)
+    assert first and first.group(1) == tinytt.__version__, "newest CHANGELOG section"

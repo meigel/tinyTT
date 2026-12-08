@@ -4,13 +4,15 @@
 
 Core functionality lives in `tinytt/` (TT classes, solvers, helpers,
 backends, autograd, and manifold geometry). Key supporting areas:
-- `tests/` — 71 test files, 1579 tests; 100% statement and branch coverage, gated in CI.
+- `tests/` — 72 test files, 1605 tests; 100% statement and branch coverage, gated in CI.
 - `examples/` — 24 runnable scripts covering core features.
 - `benchmarks/` — `bench.py`, wall-clock timings with baseline comparison.
 - `docs/` — the mkdocs site.  `mkdocs build --strict` must stay clean, and
   every Python snippet in `README.md` and `docs/` must run: `test_docs_snippets.py`
   executes them cumulatively per file.  A block that genuinely cannot run here
   opts out with `# docs-check: skip <reason>` — the reason is required.
+  `docs/api/` is the generated API reference (mkdocstrings, numpy-style
+  docstrings); `test_api_reference.py` requires a page for every public module.
 
 ### Module overview
 
@@ -115,7 +117,7 @@ backends, autograd, and manifold geometry). Key supporting areas:
 - `pip install -r requirements-dev.txt` installs pytest, ruff, scipy, coverage,
   scikit-fem (needed for the coverage gate) and matplotlib (for
   `examples/plot_clora_params.py`, which `test_examples_run.py` executes).
-- `PYTHONPATH=. pytest -q tests` runs the suite (1579 tests; about 6 min on a CPU
+- `PYTHONPATH=. pytest -q tests` runs the suite (1605 tests; about 6 min on a CPU
   container under coverage, including `test_examples_run.py`, which executes
   all 24 examples).
 - `ruff check .` must be clean before a commit (CI lints the whole tree).

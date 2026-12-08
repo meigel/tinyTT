@@ -105,22 +105,3 @@ __all__ = [
     "step_truncate",
     "bug_like_sweep",
 ]
-
-
-def __getattr__(name):
-    # bug_with_momentum moved to tinytt.experimental.momentum in 0.6; the old
-    # name keeps working, with a warning, until 0.7.
-    if name == "bug_with_momentum":
-        import warnings
-
-        from tinytt.experimental.momentum import bug_with_momentum
-
-        warnings.warn(
-            "tinytt.bug.bug_with_momentum moved to "
-            "tinytt.experimental.momentum.bug_with_momentum; the old name "
-            "will be removed in 0.7.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return bug_with_momentum
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

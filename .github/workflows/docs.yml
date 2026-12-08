@@ -17,8 +17,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      # mkdocs.yml uses only the material theme and the search plugin
-      - run: pip install mkdocs mkdocs-material
+      # material theme, search, and mkdocstrings for the API reference (it
+      # reads the source statically, so tinytt itself need not be installed)
+      - run: pip install mkdocs mkdocs-material "mkdocstrings[python]"
 
       # --strict: a broken link or nav entry fails the build instead of
       # deploying a site with holes in it

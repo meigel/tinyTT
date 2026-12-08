@@ -80,11 +80,15 @@ your branch, for anything that touches a solver or a contraction.
 Documentation is built with MkDocs. To preview locally:
 
 ```bash
-pip install mkdocs mkdocs-material mkdocstrings[python]
+pip install -e ".[docs]"     # mkdocs, mkdocs-material, mkdocstrings[python]
 mkdocs serve
 ```
 
 Open http://127.0.0.1:8000 in your browser.
+
+The API reference (`docs/api/`) is generated from the docstrings
+(numpy style).  A new public module needs a `::: module` directive on one of
+its pages; `tests/test_api_reference.py` fails until it has one.
 
 ## Adding Examples
 

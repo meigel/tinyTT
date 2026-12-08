@@ -17,13 +17,13 @@ Modules
 Promotion to the core package needs all of:
 
 1. a test against an independent reference -- a dense computation, a known
-   closed form, or an observed convergence order -- not only a smoke test;
+    closed form, or an observed convergence order -- not only a smoke test;
 2. a tutorial or a documented example whose code is executed by the suite;
 3. an API that has not changed for one minor release;
 4. a CHANGELOG entry saying what was promoted and why.
 
-Nothing in the core package imports from here, apart from the deprecation
-shims that keep the pre-0.6 names working until 0.7.  Import it explicitly:
+Nothing in the core package imports from here (the pre-0.6 import paths
+were removed in 0.7).  Import it explicitly:
 ``import tinytt.experimental``.
 """
 

@@ -39,6 +39,8 @@ tt.linesearch
     Armijo backtracking line search.
 """
 
+__version__ = "0.7"
+
 from . import bug, dynamics, errors, fem, grad, hybrid, interpolate, solvers, tdvp, uq_adf
 from ._decomposition import round_tt
 from ._dmrg import dmrg_hadamard

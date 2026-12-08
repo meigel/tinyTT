@@ -599,8 +599,8 @@ def dmrg_cross(function, N, eps=1e-9, nswp=10, x_start=None, kick=2,
         ``maxvol_converged``, ``sweeps`` and ``max_error``.
 
     .. versionchanged:: 0.5
-       The memoisation dict keyed on the whole flattened index batch is gone:
-       it essentially never hit while growing without bound.
+        The memoisation dict keyed on the whole flattened index batch is gone:
+        it essentially never hit while growing without bound.
     """
     d = len(N)
 

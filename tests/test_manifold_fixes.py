@@ -1,6 +1,6 @@
 """Regression pins for three verified manifold defects.
 
-1. ``tinytt/manifold/momentum.py`` -- DFI/DFO semantics: the docstrings were
+1. ``tinytt/experimental/momentum.py`` (formerly ``tinytt/manifold/momentum.py``) -- DFI/DFO semantics: the docstrings were
    corrected to the implemented first-order filters, ``alpha`` became a
    constructor parameter, the stored frame is now used for rank-change
    detection and ``on_rank_change`` is a documented hook.

@@ -21,6 +21,21 @@ theme:
 
 plugins:
   - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: numpy
+            show_root_heading: true
+            show_root_full_path: true
+            show_source: false
+            members_order: source
+            filters: ["!^_"]
+            merge_init_into_class: true
+            show_if_no_docstring: true
+            show_signature_annotations: false
+            heading_level: 2
 
 markdown_extensions:
   - pymdownx.highlight:
@@ -55,3 +70,14 @@ nav:
     - Hybrid Discrete Posteriors: tutorials/hybrid.md
     - Backend: tutorials/backend.md
   - Examples: examples.md
+  - API Reference:
+    - Overview: api/index.md
+    - Core: api/core.md
+    - Solvers: api/solvers.md
+    - Time integration: api/dynamics.md
+    - Riemannian layer: api/manifold.md
+    - Functional TT and regression: api/functional.md
+    - Cross and hybrid: api/interpolation.md
+    - Streaming and UQ: api/streaming-uq.md
+    - Backend and utilities: api/utilities.md
+    - Experimental: api/experimental.md

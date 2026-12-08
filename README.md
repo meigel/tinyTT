@@ -15,8 +15,9 @@ supported end to end: decomposition, rounding, sesquilinear inner products,
 the tangent layer and the Krylov solvers.
 
 📖 **[meigel.github.io/tinyTT](https://meigel.github.io/tinyTT/)** — tutorials
-with runnable code for every feature below. This README is the map; the
-tutorials are the depth.
+with runnable code for every feature below, and an
+[API reference](https://meigel.github.io/tinyTT/api/) generated from the
+docstrings. This README is the map; the tutorials are the depth.
 
 ## Quickstart
 
@@ -194,11 +195,17 @@ tt-CLoRA (`experimental.clora`) and DFI/DFO transported momentum with
 package never does.  A module is promoted to the core once it has a test
 against an independent reference, an executed tutorial or example, an API
 unchanged for a minor release, and a CHANGELOG entry.  Their pre-0.6 import
-paths (`tinytt.clora`, `tinytt.manifold.DFIMomentum`, …) warn until 0.7.
+paths (`tinytt.clora`, `tinytt.manifold.DFIMomentum`, …) were removed in 0.7.
 
 ## Setup
 
 **Requirements:** Python 3.11+, PyTorch 2.0+, numpy.
+
+```bash
+pip install tinyTT            # from PyPI, 0.7 onwards
+```
+
+From source:
 
 ```bash
 git clone https://github.com/meigel/tinyTT.git
@@ -259,7 +266,7 @@ tinytt/                    # the library
 └── experimental/          # research code, API not yet stable
     ├── clora.py           #   tt-CLoRA
     └── momentum.py        #   DFI / DFO momentum, bug_with_momentum
-tests/                     # 71 files, 1579 tests, 100% statement and branch coverage
+tests/                     # 72 files, 1605 tests, 100% statement and branch coverage
 examples/                  # 24 runnable scripts
 docs/                      # mkdocs sources; every snippet is executed by the suite
 benchmarks/                # wall-clock benchmarks with baseline comparison
@@ -348,7 +355,7 @@ tinygrad; that path is gone.
   the real part on purpose.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for the release history, including the
-breaking changes in 0.5 and 0.6.
+breaking changes in 0.5, 0.6 and 0.7.
 
 ## Author and acknowledgements
 

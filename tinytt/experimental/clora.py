@@ -2,7 +2,7 @@
 tt-CLoRA: Continuous low-rank adaptation for TT-parametrized models.
 
 Experimental (see :mod:`tinytt.experimental`).  Moved here from
-``tinytt.clora`` in 0.6; the old import path warns and goes in 0.7.
+``tinytt.clora`` in 0.6; the old import path was removed in 0.7.
 
 Implements Algorithm 3 from the companion Phase~2 paper:
 each TT core A_k is split into frozen B_k (left factor) and evolving

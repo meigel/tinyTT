@@ -1,24 +1,52 @@
 # Changelog
 
-The only release tag is `v0.6`, created locally at the 0.6 commit and not
-yet pushed (pushing a `v*` tag publishes to PyPI, see
-`.github/workflows/publish.yml`); earlier versions have no tags.  Each
-version heading gives the date and commit of the `pyproject.toml` bump that
-started it, and each entry covers the work between that bump and the next.
-The 0.5 and 0.6 entries were written from measurements taken at the time;
-the 0.3 and 0.4 entries, and the "earlier in the 0.5 cycle" part of 0.5,
-were reconstructed afterwards from the commit history and quote the commit
-messages' own numbers rather than re-measuring.  Short hashes are given so
-each claim can be checked against the change that made it.
+0.7 is the first release published to PyPI, by pushing the tag `v0.7`
+(`.github/workflows/publish.yml` publishes on any pushed `v*` tag).  A
+`v0.6` tag was created locally at the 0.6 commit but never pushed, so 0.6 was
+not published; earlier versions have no tags.  Each version heading gives the
+date and the commit or tag of the `pyproject.toml` bump that started it, and
+each entry covers the work between that bump and the next.  The 0.5 to 0.7
+entries were written from measurements taken at the time; the 0.3 and 0.4
+entries, and the "earlier in the 0.5 cycle" part of 0.5, were reconstructed
+afterwards from the commit history and quote the commit messages' own
+numbers rather than re-measuring.  Short hashes are given so each claim can
+be checked against the change that made it.
 
 | Version | Bump commit | Date | Backend | Test functions at the bump |
 |---|---|---|---|---|
-| 0.6 | tag `v0.6` | 2026-09-27 | PyTorch | 1280 (1539 once parametrised) |
+| 0.7 | tag `v0.7` | 2026-12-08 | PyTorch | 1316 (1605 once parametrised) |
+| 0.6 | local tag `v0.6` (not published) | 2026-09-27 | PyTorch | 1280 (1539 once parametrised) |
 | 0.5 | `6d48f70` | 2026-09-11 | PyTorch only | 525 |
 | 0.4 | `c802d88` | 2026-06-16 | tinygrad (default) or PyTorch | 348 |
 | 0.3 | `2986af5` | 2026-01-19 | tinygrad | 32 |
 
-## Unreleased (after 0.6)
+## 0.7 — 2026-12-08
+
+The first release on PyPI (`pip install tinyTT`).
+
+### Breaking changes
+
+The pre-0.6 import paths that 0.6 deprecated "for removal in 0.7" are
+removed.  Each removal is asserted by a test
+(`tests/test_public_names.py`), as in 0.6.
+
+| Removed | Use instead |
+|---|---|
+| `tinytt.clora` | `tinytt.experimental.clora` |
+| `tinytt.manifold.momentum`, `tinytt.manifold.DFIMomentum` / `DFOMomentum` | `tinytt.experimental.momentum` |
+| `tinytt.bug.bug_with_momentum` | `tinytt.experimental.momentum.bug_with_momentum` |
+
+### Added
+
+- API reference in the manual (*API Reference*, `docs/api/`), generated
+  from the docstrings by mkdocstrings.  Every name in `tinytt.__all__` and in
+  each public subpackage's `__all__` renders; `tests/test_api_reference.py`
+  fails when a public module has no page, a directive names a missing
+  module, or a page falls out of the nav.
+- `tinytt.__version__`, checked against `pyproject.toml` and this file.
+
+### Changes and fixes
+
 
 - `rank_chop` returned rank 0 when the tolerance was at or above the norm of
   the singular values, although its docstring promised at least 1, and

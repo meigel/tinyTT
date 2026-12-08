@@ -2,7 +2,7 @@
 
 Experimental (see :mod:`tinytt.experimental`).  Moved here from
 ``tinytt.manifold.momentum`` in 0.6, together with :func:`bug_with_momentum`
-from ``tinytt.bug``; the old names warn and go in 0.7.
+from ``tinytt.bug``; the old names were removed in 0.7.
 
 Two momentum wrappers for the step-truncate (BUG) integrator, both built on
 the tangent-space infrastructure of :mod:`tinytt.manifold`:
@@ -73,7 +73,7 @@ class DFIMomentum:
     two velocity states and the step size, neither of which this class
     holds.  The docstring was corrected to the code rather than the other
     way round, so that the behaviour of existing callers
-    (:func:`tinytt.bug.bug_with_momentum`) is unchanged.
+    (:func:`bug_with_momentum`) is unchanged.
 
     Parameters
     ----------

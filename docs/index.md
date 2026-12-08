@@ -27,6 +27,10 @@ there.
 
     Runnable scripts for every major feature.
 
+-   :material-api: **[API Reference](api/index.md)**
+
+    Every public class and function, generated from the docstrings.
+
 -   :material-github: **[GitHub Repository](https://github.com/meigel/tinyTT)**
 
     Source code, issues, and pull requests.
@@ -63,7 +67,7 @@ print((b - x).norm().numpy())      # ≈ 0
 One backend: PyTorch.  Everything goes through `import tinytt.backend as tn`,
 and nothing imports `torch` directly — see [Backend](tutorials/backend.md).
 `TINYTT_BACKEND` is read only so that a stale setting fails loudly rather
-than quietly selecting something else: `tinygrad` raises in 0.6, and so does
+than quietly selecting something else: `tinygrad` raises (since 0.6), and so does
 any value other than `pytorch`.  Unset it.
 
 ## Author

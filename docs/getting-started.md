@@ -10,6 +10,13 @@ with tinyTT.
 - Python 3.11+
 - [PyTorch](https://pytorch.org/) 2.0+ — the only backend since 0.5.
 
+### Install from PyPI
+
+```bash
+pip install tinyTT              # PyTorch and numpy come with it
+pip install "tinyTT[fem]"       # plus scikit-fem, for tinytt.problems and the FEM paths
+```
+
 ### Install from Source
 
 ```bash
@@ -80,7 +87,7 @@ print((b - x).norm().numpy())    # ≈ 0
 tinyTT has one backend.  `TINYTT_BACKEND` is still read, but only to give a
 clear error: any value other than `pytorch` raises `ValueError`, and the
 `tinygrad` case says so by name because 0.4 scripts set it.  0.5 warned and
-loaded PyTorch anyway; 0.6 refuses, because silently substituting a backend
+loaded PyTorch anyway; since 0.6 it refuses, because silently substituting a backend
 for the one that was asked for is the bug the warning announced.  Unset it.
 
 Everything in the package goes through the facade:
