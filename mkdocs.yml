@@ -30,6 +30,13 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.details
   - admonition
+  # The landing page's "grid cards" block needs attr_list + md_in_html, and
+  # its :material-...: icons need emoji; without them it renders as raw text.
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
 

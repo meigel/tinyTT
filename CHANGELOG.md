@@ -1,13 +1,15 @@
 # Changelog
 
-tinyTT has no release tags.  Each version heading gives the date and commit
-of the `pyproject.toml` bump that started it, and each entry covers the work
-between that bump and the next.  The 0.5 and 0.6 entries were written from
-measurements taken at the time; the 0.3 and 0.4 entries, and the "earlier in
-the 0.5 cycle" part of 0.5, were reconstructed afterwards from the commit
-history and quote the commit messages' own numbers rather than re-measuring.
-Short hashes are given so each claim can be checked against the change that
-made it.
+The only release tag is `v0.6`, created locally at the 0.6 commit and not
+yet pushed (pushing a `v*` tag publishes to PyPI, see
+`.github/workflows/publish.yml`); earlier versions have no tags.  Each
+version heading gives the date and commit of the `pyproject.toml` bump that
+started it, and each entry covers the work between that bump and the next.
+The 0.5 and 0.6 entries were written from measurements taken at the time;
+the 0.3 and 0.4 entries, and the "earlier in the 0.5 cycle" part of 0.5,
+were reconstructed afterwards from the commit history and quote the commit
+messages' own numbers rather than re-measuring.  Short hashes are given so
+each claim can be checked against the change that made it.
 
 | Version | Bump commit | Date | Backend | Test functions at the bump |
 |---|---|---|---|---|
@@ -50,6 +52,18 @@ made it.
   singular, the swap iteration did not recover, and `dmrg_cross` returned TTs
   with errors far above `eps` while reporting `maxvol_converged=False`. The
   start is now the pivot set of a column-pivoted Gram-Schmidt (`581d03f`).
+- Merge `f9e6c94` brought in three tests and an example from a May branch
+  that import `tinytt.adaptive_ngf`, a module that never reached main; the
+  suite aborted at collection and `ruff` failed.  The four files are removed.
+- The QR verification paths (non-finite factors, a Q that reconstructs but is
+  not orthonormal, both torch and numpy failing) and the single-core
+  `round_tt` with `return_discarded` / `return_norm` had no tests, so the
+  100% coverage gate failed; they are now tested.
+- `matplotlib` is a dev requirement: `test_examples_run.py` executes
+  `examples/plot_clora_params.py`, which needs it.
+- Docs: the landing page's cards rendered as raw markdown (missing
+  `attr_list`, `md_in_html`, `pymdownx.emoji` in `mkdocs.yml`); the README and
+  landing page now list `tinytt.hybrid`.
 
 ## 0.6 — 2026-09-27
 

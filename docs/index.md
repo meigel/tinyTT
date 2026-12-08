@@ -20,7 +20,8 @@ there.
 -   :material-book-open-variant: **[Tutorials](tutorials/tt-basics.md)**
 
     Runnable guides covering TT basics, solvers, functional TT,
-    Riemannian optimisation, CTT, QTT, streaming, UQ-ADF and the backend.
+    Riemannian optimisation, CTT, QTT, streaming, UQ-ADF, hybrid discrete
+    posteriors and the backend.
 
 -   :material-code-tags: **[Examples](examples.md)**
 
@@ -55,6 +56,7 @@ print((b - x).norm().numpy())      # ≈ 0
 | **CTT (Compositional TT)** | `tinytt/compositional.py` | Residual functional-TT composition (arXiv:2512.18059) |
 | **FTT** | `tinytt/functional_tt.py` | Functional TT: basis-driven regression model |
 | **Streaming TT** | `tinytt/streaming.py` | One-pass randomised TT (STTA) for streaming data |
+| **Hybrid posteriors** | `tinytt/hybrid.py` | Exact automaton TTs, exact chain contraction, tempered cross ([tutorial](tutorials/hybrid.md)) |
 
 ## Backend
 

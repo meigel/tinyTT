@@ -67,6 +67,7 @@ TINYTT_FORCE_FP32=1 python my_script.py   # for accelerators without float64
 | **FTT** | `tinytt.functional_tt` | Functional TT: coefficients of a basis expansion, for regression | [Functional TT](docs/tutorials/functional-tt.md) |
 | **CTT** | `tinytt.compositional` | Residual composition of functional-TT layers ([arXiv:2512.18059](https://arxiv.org/abs/2512.18059)) | [Compositional TT](docs/tutorials/compositional-tt.md) |
 | **Streaming TT** | `tinytt.streaming` | One-pass randomised TT (STTA) for data too large to hold | [Streaming TT](docs/tutorials/streaming.md) |
+| **Hybrid posteriors** | `tinytt.hybrid` | Exact TTs of automaton-checkable formulas, exact chain contraction, tempered cross for peaked likelihoods | [Hybrid Discrete Posteriors](docs/tutorials/hybrid.md) |
 | **Problems** | `tinytt.problems` | `DarcySampler` — parametric 2-D Darcy flow (sparse FEM + KL) | [UQ-ADF](docs/tutorials/uq-adf.md) |
 
 ## What is in the box
@@ -145,6 +146,19 @@ updates, and optional rank adaptivity (`uq_ra_adf`, or `adapt_rank=True`).
 
 → [UQ-ADF](docs/tutorials/uq-adf.md)
 
+### Hybrid discrete posteriors
+
+`tinytt.hybrid` targets posteriors `p(s) ∝ C(s) · A(s)` over discrete
+configurations, with a chain-structured network `C` and a TT `A`.
+`automaton_tt` and `counting_tt` build exact TTs of formulas a finite
+automaton can check (ranks bounded by its state count); `chain_contract` and
+its square-root variant `born_contract` give the normaliser and all
+single-site marginals in one sweep, without truncation; `tempered_cross`
+approximates peaked functions by cross, with `log_domain=True` for
+likelihoods that would otherwise underflow.
+
+→ [Hybrid Discrete Posteriors](docs/tutorials/hybrid.md)
+
 ### Truncation rules, line search, autograd
 
 `tinytt.truncation` supplies the rank-selection strategies accepted by
@@ -193,7 +207,7 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt        # torch + numpy
 pip install -e .
 pip install -e ".[fem]"                # optional: scikit-fem, for problems/
-pip install -r requirements-dev.txt    # optional: pytest, ruff, scipy, coverage, scikit-fem
+pip install -r requirements-dev.txt    # optional: pytest, ruff, scipy, coverage, scikit-fem, matplotlib
 ```
 
 ## Repository layout
@@ -245,7 +259,7 @@ tinytt/                    # the library
 └── experimental/          # research code, API not yet stable
     ├── clora.py           #   tt-CLoRA
     └── momentum.py        #   DFI / DFO momentum, bug_with_momentum
-tests/                     # 69 files, 1539 tests, 100% statement and branch coverage
+tests/                     # 71 files, 1579 tests, 100% statement and branch coverage
 examples/                  # 24 runnable scripts
 docs/                      # mkdocs sources; every snippet is executed by the suite
 benchmarks/                # wall-clock benchmarks with baseline comparison
