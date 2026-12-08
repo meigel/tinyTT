@@ -40,7 +40,7 @@ Changelog = "https://github.com/meigel/tinyTT/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 fem = ["scikit-fem"]
-dev = ["pytest", "ruff", "scipy", "coverage", "scikit-fem"]
+dev = ["pytest", "ruff", "scipy", "coverage", "scikit-fem", "matplotlib"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"

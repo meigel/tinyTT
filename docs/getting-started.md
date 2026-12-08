@@ -43,7 +43,7 @@ pip install -e ".[fem]"
 ### Development Dependencies
 
 ```bash
-pip install -r requirements-dev.txt    # pytest, ruff, scipy, coverage, scikit-fem
+pip install -r requirements-dev.txt    # pytest, ruff, scipy, coverage, scikit-fem, matplotlib
 ```
 
 ## Your First TT Tensor

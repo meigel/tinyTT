@@ -293,3 +293,62 @@ def test_qr_falls_back_on_a_wrong_factorization(monkeypatch):
     monkeypatch.setattr(torch.linalg, "qr", faulty)
     q, r = tn.linalg.qr(a)
     np.testing.assert_allclose((q @ r).numpy(), a.numpy(), atol=1e-12)
+
+
+def _qr_returning(transform):
+    """A torch.linalg.qr stand-in that corrupts the true factors via ``transform``."""
+    real = torch.linalg.qr
+
+    def faulty(x, *args, **kwargs):
+        q, r = real(x, *args, **kwargs)
+        return transform(q.clone(), r.clone())
+
+    return faulty
+
+
+def test_qr_falls_back_on_non_finite_factors(monkeypatch):
+    rng = np.random.default_rng(9)
+    a = torch.tensor(rng.standard_normal((20, 7)), dtype=torch.float64)
+
+    def poison(q, r):
+        q[0, 0] = float("nan")
+        return q, r
+
+    monkeypatch.setattr(torch.linalg, "qr", _qr_returning(poison))
+    q, r = tn.linalg.qr(a)
+    assert bool(torch.isfinite(q).all())
+    np.testing.assert_allclose((q @ r).numpy(), a.numpy(), atol=1e-12)
+
+
+def test_qr_falls_back_when_q_is_not_orthonormal_but_reconstructs(monkeypatch):
+    # Q*2 and R/2 still multiply back to x exactly, so only the
+    # orthonormality check can catch this one.
+    rng = np.random.default_rng(10)
+    a = torch.tensor(rng.standard_normal((20, 7)), dtype=torch.float64)
+    monkeypatch.setattr(torch.linalg, "qr", _qr_returning(lambda q, r: (2.0 * q, 0.5 * r)))
+    q, r = tn.linalg.qr(a)
+    np.testing.assert_allclose((q.T @ q).numpy(), np.eye(7), atol=1e-12)
+    np.testing.assert_allclose((q @ r).numpy(), a.numpy(), atol=1e-12)
+
+
+def test_qr_raises_when_torch_and_numpy_both_fail_verification(monkeypatch):
+    rng = np.random.default_rng(11)
+    a = torch.tensor(rng.standard_normal((20, 7)), dtype=torch.float64)
+    monkeypatch.setattr(torch.linalg, "qr", _qr_returning(lambda q, r: (2.0 * q, 0.5 * r)))
+    real_np_qr = np.linalg.qr
+    monkeypatch.setattr(np.linalg, "qr", lambda x: tuple(f * s for f, s in zip(real_np_qr(x), (2.0, 0.5))))
+    with pytest.raises(RuntimeError, match="failed verification with torch and numpy"):
+        tn.linalg.qr(a)
+
+
+def test_qr_of_an_empty_or_zero_matrix_needs_no_fallback(monkeypatch):
+    zero = torch.zeros((5, 3), dtype=torch.float64)
+    q, r = tn.linalg.qr(zero)
+    np.testing.assert_allclose((q @ r).numpy(), 0.0)
+
+
+def test_svd_reraises_non_convergence_on_an_empty_matrix(monkeypatch):
+    # Nothing to fall back to for an empty input: the LinAlgError propagates.
+    monkeypatch.setattr(torch.linalg, "svd", _svd_not_converged)
+    with pytest.raises(torch.linalg.LinAlgError):
+        tn.linalg.svd(torch.zeros((0, 3), dtype=torch.float64), full_matrices=False)

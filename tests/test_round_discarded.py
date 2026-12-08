@@ -70,3 +70,15 @@ def test_absolute_tolerance_and_norm():
     c2, R2 = round_tt([c.clone() for c in x.cores], list(x.R), 1e-2,
                       [1] + [10**9] * 3 + [1])
     assert R2[1] >= R[1] - 1
+
+
+def test_single_core_round_returns_zero_discarded_and_the_norm():
+    g = torch.Generator().manual_seed(3)
+    core = torch.randn(1, 9, 1, generator=g, dtype=torch.float64)
+    cores, R, disc, nrm = round_tt([core], [1, 1], 1e-8, [1, 1],
+                                   return_discarded=True, return_norm=True)
+    assert disc == 0.0
+    assert abs(nrm - float(torch.linalg.norm(core))) <= 1e-14 * nrm
+    assert torch.equal(cores[0], core) and cores[0] is not core
+    cores, R = round_tt([core], [1, 1], 1e-8, [1, 1])
+    assert R == [1, 1]

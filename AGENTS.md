@@ -4,7 +4,7 @@
 
 Core functionality lives in `tinytt/` (TT classes, solvers, helpers,
 backends, autograd, and manifold geometry). Key supporting areas:
-- `tests/` — 69 test files, 1539 tests; 100% statement and branch coverage, gated in CI.
+- `tests/` — 71 test files, 1579 tests; 100% statement and branch coverage, gated in CI.
 - `examples/` — 24 runnable scripts covering core features.
 - `benchmarks/` — `bench.py`, wall-clock timings with baseline comparison.
 - `docs/` — the mkdocs site.  `mkdocs build --strict` must stay clean, and
@@ -112,9 +112,10 @@ backends, autograd, and manifold geometry). Key supporting areas:
 
 - `python3 -m venv venv && source venv/bin/activate` creates/activates the venv.
 - `pip install -r requirements.txt` installs numpy and PyTorch.
-- `pip install -r requirements-dev.txt` installs pytest, ruff, scipy, coverage
-  and scikit-fem (the last is needed for the coverage gate).
-- `PYTHONPATH=. pytest -q tests` runs the suite (1539 tests; about 6 min on a CPU
+- `pip install -r requirements-dev.txt` installs pytest, ruff, scipy, coverage,
+  scikit-fem (needed for the coverage gate) and matplotlib (for
+  `examples/plot_clora_params.py`, which `test_examples_run.py` executes).
+- `PYTHONPATH=. pytest -q tests` runs the suite (1579 tests; about 6 min on a CPU
   container under coverage, including `test_examples_run.py`, which executes
   all 24 examples).
 - `ruff check .` must be clean before a commit (CI lints the whole tree).
